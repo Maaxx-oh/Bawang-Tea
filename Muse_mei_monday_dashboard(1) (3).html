@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mei’s Monday dashboard</title>
+<style>
+:root{--bg:#f2f5f4;--card:#fff;--ink:#16262b;--mute:#566a6f;--line:#d2dcdb;--jmt:#2a7f72;--oo:#d68a00;--bsp:#6e4129;--warn:#9a3b12}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1d;--card:#172529;--ink:#e9f1f0;--mute:#9bb0b3;--line:#2a3d41;--jmt:#5cc4b3;--oo:#f2b13c;--bsp:#c99472;--warn:#f0a070}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif;padding:28px 20px;max-width:980px;margin-inline:auto}
+.meta,.note,th,td,.lg,.tile p,.tile h2{font-family:"Segoe UI",system-ui,sans-serif}
+h1{font-size:1rem;margin:0;color:var(--mute);font-weight:600;font-family:"Segoe UI",system-ui,sans-serif}
+.meta{color:var(--mute);font-size:.88rem;margin:2px 0 18px}
+.summary{font-size:1.7rem;line-height:1.3;margin:0 0 26px;max-width:36ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.card h2{font:600 1rem "Segoe UI",system-ui,sans-serif;margin:0 0 2px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;margin:8px 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font:12px "Segoe UI",system-ui,sans-serif}
+svg .tot{fill:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tile h2{font-size:.95rem;margin:0}
+.tile .big{font-size:1.9rem;margin:4px 0}
+.tile p{margin:0;font-size:.85rem;color:var(--mute)}
+.na{color:var(--warn)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.bars{display:grid;grid-template-columns:110px 1fr 44px;gap:4px 8px;align-items:center;font:.85rem 'Segoe UI',system-ui,sans-serif;margin-top:10px}.bar{height:12px;border-radius:2px;background:var(--jmt)}.bar.low{background:var(--warn)}.bars span:nth-child(3n){text-align:right}.mk{background:#ffc7ce;color:#9c0006;font:600 .8rem 'Segoe UI',system-ui,sans-serif;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px}
+.note{font-size:.82rem;color:var(--mute);margin:10px 0 0}
+</style>
+</head>
+<body>
+<h1>Mei’s Monday dashboard</h1>
+<p class="meta">Data as at 31 Oct 2026 (latest month in bawang_sales_2026, cleaned copy). Prepared 30 Nov 2026.</p>
+<p class="summary">October sales were SGD 407,844, up 13.8% on September, with Osmanthus Oolong the top drink at 43% of sales.</p>
+
+<section class="card">
+<h2>Monthly drink sales (SGD)</h2>
+<div class="lg" id="lg"></div>
+<svg id="ch" viewBox="0 0 720 290" role="img" aria-label="Stacked bar chart of monthly sales in SGD by drink, January to October 2026"></svg>
+<div class="tw"><table id="tb"></table></div>
+<p class="note">*August leaves out Punggol: its three August rows are missing from the file, so August is understated. The 5 duplicate rows were removed and no other values were edited.</p>
+</section>
+
+<section class="card">
+<span class="mk">Made-up data</span>
+<h2>Customer satisfaction, October</h2>
+<p class="note" style="margin:0 0 4px">October average rating 4.26 out of 5 (September 4.32); 73.5% satisfied (September 78.4%). Lowest: Bishan and Hougang (3.80). Highest: Yishun (4.61). Bars are average rating out of 5; orange marks a rating below 4.1.</p>
+<div class="bars" id="cs"></div>
+</section>
+
+<div class="tiles">
+<section class="card tile">
+<h2>Meeting hours, Monday</h2>
+<div class="big">2.0 hours</div>
+<p>Weekly sales review 9:30–10:30am and the supplier call 2–3pm, taken from Mei’s calendar screenshot.</p>
+</section>
+<section class="card tile">
+<h2>Member enquiries</h2>
+<div class="big na">Not provided</div>
+<p>No member enquiry figure was in the files shared, so none is shown. Add the number here once you have it.</p>
+</section>
+</div>
+
+<script>
+const D={"months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"], "drinks": ["Jasmine Milk Tea", "Osmanthus Oolong", "Brown Sugar Pu'er"], "sales": {"Jasmine Milk Tea": [103397.5, 136520.1, 99049.2, 105285.5, 114206.3, 123239.2, 126437.0, 108217.8, 110914.1, 125788.0], "Osmanthus Oolong": [147842.5, 193271.0, 142207.0, 148642.0, 156806.0, 170079.0, 171860.0, 153205.0, 156273.0, 176410.0], "Brown Sugar Pu'er": [89803.5, 114871.2, 82530.9, 90376.2, 92501.4, 96634.5, 98980.5, 92011.5, 91183.5, 105645.9]}};
+const C={"Jasmine Milk Tea":"--jmt","Osmanthus Oolong":"--oo","Brown Sugar Pu'er":"--bsp"};
+const L=m=>["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug*","Sep","Oct"][+m.slice(5)-1];
+const f=n=>Math.round(n).toLocaleString("en-SG");
+document.getElementById("lg").innerHTML=D.drinks.map(k=>`<span><i style="background:var(${C[k]})"></i>${k}</span>`).join("");
+const W=720,H=290,l=44,b=30,t=22,ph=H-b-t,max=450000,bw=44,step=(W-l-10)/D.months.length;
+let s="";
+[0,100000,200000,300000,400000].forEach(v=>{const y=t+ph-v/max*ph;s+=`<line x1="${l}" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${l-6}" y="${y+4}" text-anchor="end">${v/1000}k</text>`});
+D.months.forEach((m,i)=>{let y=t+ph,x=l+i*step+(step-bw)/2,tot=0;
+ D.drinks.forEach(k=>{const v=D.sales[k][i],h=v/max*ph;y-=h;tot+=v;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="var(${C[k]})"><title>${k}: SGD ${f(v)}</title></rect>`});
+ s+=`<text class="tot" x="${x+bw/2}" y="${y-5}" text-anchor="middle">${Math.round(tot/1000)}k</text><text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${L(m)}</text>`});
+document.getElementById("ch").innerHTML=s;
+document.getElementById("tb").innerHTML="<tr><th>Month</th>"+D.drinks.map(k=>`<th>${k}</th>`).join("")+"<th>Total</th></tr>"+
+ D.months.map((m,i)=>`<tr><td>${L(m)} 2026</td>`+D.drinks.map(k=>`<td>${f(D.sales[k][i])}</td>`).join("")+`<td><b>${f(D.drinks.reduce((a,k)=>a+D.sales[k][i],0))}</b></td></tr>`).join("");
+const S=[["Yishun", 4.61], ["Toa Payoh", 4.5], ["Punggol", 4.49], ["Clementi", 4.49], ["Woodlands", 4.36], ["Sengkang", 4.31], ["Jurong East", 4.28], ["Orchard", 4.28], ["Bugis", 4.22], ["Tampines", 4.02], ["Bishan", 3.8], ["Hougang", 3.8]];
+document.getElementById("cs").innerHTML=S.map(r=>`<span>${r[0]}</span><span><div class="bar${r[1]<4.1?" low":""}" style="width:${r[1]/5*100}%"></div></span><span>${r[1].toFixed(2)}</span>`).join("");
+</script>
+</body>
+</html>
