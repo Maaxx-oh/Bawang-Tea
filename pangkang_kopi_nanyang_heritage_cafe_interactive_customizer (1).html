@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pangkang Kopi 放工咖啡 — Nanyang Heritage Coffeehouse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nanyang: {
+              cream: '#F6EFE2',
+              parchment: '#EDE2CE',
+              dark: '#2A1810',
+              roast: '#3D2317',
+              jade: '#1E4D3B',
+              jadeDark: '#143629',
+              brass: '#B8860B',
+              gold: '#D4A843',
+              cinnabar: '#A62C2B',
+              sepia: '#7A6452'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif SC"', 'serif'],
+            chinese: ['"Noto Serif SC"', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+          backgroundImage: {
+            'peranakan-pattern': "radial-gradient(#1E4D3B 1px, transparent 1px), radial-gradient(#B8860B 1px, #F6EFE2 1px)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Nanyang Oriental Motifs & Subtle Paper Texture */
+    body {
+      background-color: #F6EFE2;
+      color: #2A1810;
+      background-image:
+        radial-gradient(rgba(184, 134, 11, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(30, 77, 59, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Vintage Cinnabar Chop / Stamp */
+    .cinnabar-chop {
+      border: 2.5px solid #A62C2B;
+      color: #A62C2B;
+      box-shadow: inset 0 0 0 1px rgba(166, 44, 43, 0.35);
+      position: relative;
+    }
+
+    /* Double Brass Frame */
+    .nanyang-frame {
+      border: 1px solid rgba(184, 134, 11, 0.45);
+      box-shadow: 0 12px 32px -10px rgba(42, 24, 16, 0.14);
+      position: relative;
+    }
+    .nanyang-frame::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(30, 77, 59, 0.25);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* Peranakan Tile Divider */
+    .peranakan-divider {
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #1E4D3B 0,
+        #1E4D3B 6px,
+        #F6EFE2 6px,
+        #F6EFE2 10px,
+        #B8860B 10px,
+        #B8860B 14px,
+        #F6EFE2 14px,
+        #F6EFE2 18px
+      );
+      opacity: 0.78;
+    }
+
+    /* Custom Button Active Glow */
+    .choice-btn {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .choice-btn.active {
+      background-color: #1E4D3B;
+      color: #F6EFE2;
+      border-color: #1E4D3B;
+      box-shadow: 0 6px 16px -4px rgba(30, 77, 59, 0.4);
+      transform: translateY(-1px);
+    }
+    .choice-btn.active .sub-label {
+      color: #D4A843;
+    }
+
+    /* Smooth steam rising animation for hot drinks */
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      40% { opacity: 0.55; }
+      100% { transform: translateY(-28px) scaleX(1.25); opacity: 0; }
+    }
+    .steam-wisp {
+      animation: steamRise 3.2s infinite ease-in-out;
+    }
+    .steam-wisp:nth-child(2) { animation-delay: 1.1s; }
+    .steam-wisp:nth-child(3) { animation-delay: 2.1s; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-nanyang-jade selection:text-nanyang-cream overflow-x-hidden">
+
+  <!-- Top Decorative Peranakan Strip -->
+  <div class="peranakan-divider w-full"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-nanyang-cream/95 backdrop-blur-md border-b border-nanyang-brass/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Cinnabar Seal Logo -->
+        <div class="cinnabar-chop w-10 h-10 rounded-md flex flex-col items-center justify-center leading-none font-chinese font-bold text-xs tracking-tighter select-none bg-nanyang-cream group-hover:scale-105 transition-transform">
+          <span>放工</span>
+          <span>咖啡</span>
+        </div>
+        <div>
+          <span class="font-serif font-bold text-xl sm:text-2xl tracking-wide text-nanyang-dark block leading-none">
+            PANGKANG KOPI
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-nanyang-jade font-medium">
+            Est. Joo Chiat • Nanyang Brews
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-nanyang-roast">
+        <a href="#story" class="hover:text-nanyang-jade transition-colors">Our Story 故事</a>
+        <a href="#customizer" class="hover:text-nanyang-jade transition-colors">Brew Customizer 冲泡</a>
+        <a href="#lingo" class="hover:text-nanyang-jade transition-colors">Kopitiam Lingo 行话</a>
+        <a href="#visit" class="hover:text-nanyang-jade transition-colors">Visit Shophouse 店铺</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openTrayModal()" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-nanyang-jade/40 bg-nanyang-parchment/70 hover:bg-nanyang-jade hover:text-nanyang-cream text-nanyang-dark text-sm font-medium transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+          </svg>
+          <span class="hidden sm:inline">Tray</span>
+          <span id="tray-count" class="inline-flex items-center justify-center w-5 h-5 text-xs font-bold rounded-full bg-nanyang-cinnabar text-white">0</span>
+        </button>
+        <a href="#customizer" class="px-4 py-2 rounded-lg bg-nanyang-jade hover:bg-nanyang-jadeDark text-nanyang-cream text-sm font-medium shadow-sm transition-all">
+          Order Cup
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative py-14 sm:py-20 lg:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Hero Copy -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-nanyang-parchment border border-nanyang-brass/40 text-xs font-semibold tracking-widest uppercase text-nanyang-jade">
+          <span class="w-2 h-2 rounded-full bg-nanyang-cinnabar"></span>
+          <span>南洋传统咖啡店 • Clock Off In Style</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-nanyang-dark leading-[1.12]">
+          When the Whistle Blows, <br class="hidden sm:inline"/>
+          <span class="italic text-nanyang-jade">It’s Time to Pangkang.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-nanyang-roast/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          In Hokkien, <strong class="font-semibold text-nanyang-dark">“Pangkang” (放工)</strong> means clocking off from the day’s hustle. Step into our Peranakan shophouse for butter-caramelized Robusta coffee and full-bodied Ceylon tea, pulled through seasoned cotton socks into vintage floral porcelain.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#customizer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-nanyang-jade hover:bg-nanyang-jadeDark text-nanyang-cream font-medium shadow-lg shadow-nanyang-jade/20 transition-all flex items-center justify-center gap-2.5">
+            <span>Customize Your Kopi / Teh</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#story" class="w-full sm:w-auto px-7 py-3.5 rounded-xl border border-nanyang-brass/60 bg-nanyang-parchment/50 hover:bg-nanyang-parchment text-nanyang-dark font-medium transition-all text-center">
+            Discover Our Roast
+          </a>
+        </div>
+
+        <!-- Quick Heritage Badges -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-nanyang-brass/25 max-w-lg mx-auto lg:mx-0">
+          <div>
+            <p class="font-serif font-bold text-xl sm:text-2xl text-nanyang-dark">1958</p>
+            <p class="text-xs text-nanyang-sepia">Heirloom Roast Recipe</p>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-xl sm:text-2xl text-nanyang-dark">Wok-Roasted</p>
+            <p class="text-xs text-nanyang-sepia">Butter & Cane Sugar</p>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-xl sm:text-2xl text-nanyang-dark">Hand-Pulled</p>
+            <p class="text-xs text-nanyang-sepia">Muslin Sock Brewed</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Visual Frame -->
+      <div class="lg:col-span-5">
+        <div class="nanyang-frame rounded-2xl bg-nanyang-parchment p-4 sm:p-5">
+          <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-nanyang-roast shadow-inner">
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85"
+              alt="Traditional Nanyang Kopi brewed in vintage ceramic cup"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3D2317/F6EFE2?text=Pangkang+Kopi+%E6%94%BE%E5%B7%A5%E5%92%96%E5%95%A1';"
+              class="w-full h-full object-cover object-center sepia-[.15] contrast-[1.04]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-nanyang-dark/85 via-nanyang-dark/20 to-transparent"></div>
+
+            <!-- Vertical Chinese Calligraphy Banner Overlay -->
+            <div class="absolute top-4 right-4 bg-nanyang-cream/95 border border-nanyang-brass px-2.5 py-3 rounded-lg shadow-md text-center">
+              <p class="font-chinese font-bold text-nanyang-cinnabar text-base leading-tight tracking-widest" style="writing-mode: vertical-rl;">
+                放工饮杯茶
+              </p>
+            </div>
+
+            <!-- Bottom Caption -->
+            <div class="absolute bottom-4 left-4 right-4 text-nanyang-cream">
+              <span class="inline-block px-2.5 py-0.5 rounded bg-nanyang-cinnabar text-[11px] font-semibold tracking-wider uppercase mb-1.5">
+                Signature Afternoon Ritual
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold">Kopi Gu You & Kaya Toast</h2>
+              <p class="text-xs sm:text-sm text-nanyang-cream/85 mt-1">
+                Thick charcoal-roasted kopi topped with a pat of salted Normandy butter, paired with pandan kaya on charcoal-toasted bread.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Kopi & Teh Customizer Section -->
+  <section id="customizer" class="py-16 sm:py-20 px-4 sm:px-6 bg-nanyang-parchment/70 border-y border-nanyang-brass/30">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <div class="inline-flex items-center gap-2 text-nanyang-cinnabar font-chinese font-bold text-sm tracking-widest">
+          <span>✦</span>
+          <span>冲泡你的南洋风味</span>
+          <span>✦</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-nanyang-dark">
+          Brew Your Pangkang Cup
+        </h2>
+        <p class="text-sm sm:text-base text-nanyang-roast/85">
+          Select your base, milk style, sweetness, and temperature below. Watch our Uncle Barista translate your order into authentic kopitiam lingo with a live preview of your cup.
+        </p>
+      </div>
+
+      <!-- Customizer Workspace Grid -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Interactive Control Panels (7 cols) -->
+        <div class="lg:col-span-7 space-y-6 nanyang-frame rounded-2xl bg-nanyang-cream p-5 sm:p-8">
+
+          <!-- Step 1: Base Drink -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="font-serif font-bold text-lg text-nanyang-dark flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-nanyang-jade text-nanyang-cream text-xs font-sans flex items-center justify-center">1</span>
+                Choose Your Base <span class="font-chinese text-sm font-normal text-nanyang-sepia">(茶底)</span>
+              </label>
+              <span class="text-xs text-nanyang-sepia italic">Sock-brewed to order</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="group-base">
+              <button type="button" data-group="base" data-value="kopi" class="choice-btn active p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">Kopi 咖啡</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">Caramelized Nanyang Robusta</div>
+              </button>
+              <button type="button" data-group="base" data-value="teh" class="choice-btn p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">Teh 奶茶</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">Pulled Ceylon & Assam Dust</div>
+              </button>
+              <button type="button" data-group="base" data-value="cham" class="choice-btn p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">Cham 鸳鸯</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">50/50 Kopi & Teh Harmony</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Milk Choice -->
+          <div class="pt-4 border-t border-nanyang-brass/20">
+            <div class="flex items-center justify-between mb-3">
+              <label class="font-serif font-bold text-lg text-nanyang-dark flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-nanyang-jade text-nanyang-cream text-xs font-sans flex items-center justify-center">2</span>
+                Milk Preference <span class="font-chinese text-sm font-normal text-nanyang-sepia">(奶类)</span>
+              </label>
+              <span class="text-xs text-nanyang-sepia italic">Defines “C” or “O”</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="group-milk">
+              <button type="button" data-group="milk" data-value="condensed" class="choice-btn active p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">Condensed Milk</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">Classic rich & velvety</div>
+              </button>
+              <button type="button" data-group="milk" data-value="evaporated" class="choice-btn p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">Evaporated (“C”)</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">Silky light dairy (Carnation)</div>
+              </button>
+              <button type="button" data-group="milk" data-value="none" class="choice-btn p-3.5 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-left">
+                <div class="font-serif font-bold text-base">No Milk (“O”)</div>
+                <div class="sub-label text-xs text-nanyang-sepia mt-0.5">Pure, bold & dairy-free</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Sweetness Level -->
+          <div class="pt-4 border-t border-nanyang-brass/20">
+            <div class="flex items-center justify-between mb-3">
+              <label class="font-serif font-bold text-lg text-nanyang-dark flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-nanyang-jade text-nanyang-cream text-xs font-sans flex items-center justify-center">3</span>
+                Sweetness Level <span class="font-chinese text-sm font-normal text-nanyang-sepia">(甜度)</span>
+              </label>
+              <span id="sweetness-note" class="text-xs text-nanyang-jade font-medium">Balanced traditional sweetness</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="group-sweetness">
+              <button type="button" data-group="sweetness" data-value="kosong" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                <div class="font-serif font-bold text-sm sm:text-base">Kosong</div>
+                <div class="sub-label text-[11px] text-nanyang-sepia mt-0.5">Zero Sugar (0%)</div>
+              </button>
+              <button type="button" data-group="sweetness" data-value="siewdai" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                <div class="font-serif font-bold text-sm sm:text-base">Siew Dai</div>
+                <div class="sub-label text-[11px] text-nanyang-sepia mt-0.5">Less Sweet (50%)</div>
+              </button>
+              <button type="button" data-group="sweetness" data-value="standard" class="choice-btn active p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                <div class="font-serif font-bold text-sm sm:text-base">Standard</div>
+                <div class="sub-label text-[11px] text-nanyang-sepia mt-0.5">Original (100%)</div>
+              </button>
+              <button type="button" data-group="sweetness" data-value="gahdai" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                <div class="font-serif font-bold text-sm sm:text-base">Gah Dai</div>
+                <div class="sub-label text-[11px] text-nanyang-sepia mt-0.5">Extra Sweet (130%)</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Temperature & Brew Strength -->
+          <div class="pt-4 border-t border-nanyang-brass/20 grid sm:grid-cols-2 gap-5">
+            <!-- Temperature -->
+            <div>
+              <label class="font-serif font-bold text-base text-nanyang-dark flex items-center gap-2 mb-3">
+                <span class="w-6 h-6 rounded-full bg-nanyang-jade text-nanyang-cream text-xs font-sans flex items-center justify-center">4</span>
+                Temperature <span class="font-chinese text-xs font-normal text-nanyang-sepia">(冷热)</span>
+              </label>
+              <div class="grid grid-cols-2 gap-2.5" id="group-temp">
+                <button type="button" data-group="temp" data-value="hot" class="choice-btn active p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                  <div class="font-serif font-bold text-sm sm:text-base">Hot 热</div>
+                  <div class="sub-label text-[11px] text-nanyang-sepia">Porcelain Cup</div>
+                </button>
+                <button type="button" data-group="temp" data-value="iced" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                  <div class="font-serif font-bold text-sm sm:text-base">Peng 冰</div>
+                  <div class="sub-label text-[11px] text-nanyang-sepia">Tall Iced Glass</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Strength -->
+            <div>
+              <label class="font-serif font-bold text-base text-nanyang-dark flex items-center gap-2 mb-3">
+                <span class="w-6 h-6 rounded-full bg-nanyang-jade text-nanyang-cream text-xs font-sans flex items-center justify-center">5</span>
+                Brew Strength <span class="font-chinese text-xs font-normal text-nanyang-sepia">(浓淡)</span>
+              </label>
+              <div class="grid grid-cols-3 gap-2" id="group-strength">
+                <button type="button" data-group="strength" data-value="po" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                  <div class="font-serif font-bold text-sm">Po</div>
+                  <div class="sub-label text-[10px] text-nanyang-sepia">Light</div>
+                </button>
+                <button type="button" data-group="strength" data-value="standard" class="choice-btn active p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                  <div class="font-serif font-bold text-sm">Regular</div>
+                  <div class="sub-label text-[10px] text-nanyang-sepia">Classic</div>
+                </button>
+                <button type="button" data-group="strength" data-value="gao" class="choice-btn p-3 rounded-xl border border-nanyang-brass/40 bg-nanyang-parchment/40 text-center">
+                  <div class="font-serif font-bold text-sm">Gao</div>
+                  <div class="sub-label text-[10px] text-nanyang-sepia">Thick</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Preset Pills -->
+          <div class="pt-4 border-t border-nanyang-brass/20">
+            <p class="text-xs uppercase tracking-wider text-nanyang-sepia font-semibold mb-2.5">Popular Pangkang Presets:</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="applyPreset('kopi','condensed','standard','hot','standard')" class="text-xs px-3 py-1.5 rounded-full bg-nanyang-parchment hover:bg-nanyang-brass/20 border border-nanyang-brass/40 text-nanyang-dark transition-colors">
+                Classic Kopi
+              </button>
+              <button type="button" onclick="applyPreset('kopi','none','kosong','iced','gao')" class="text-xs px-3 py-1.5 rounded-full bg-nanyang-parchment hover:bg-nanyang-brass/20 border border-nanyang-brass/40 text-nanyang-dark transition-colors">
+                Kopi O Kosong Gao Peng
+              </button>
+              <button type="button" onclick="applyPreset('teh','evaporated','siewdai','hot','standard')" class="text-xs px-3 py-1.5 rounded-full bg-nanyang-parchment hover:bg-nanyang-brass/20 border border-nanyang-brass/40 text-nanyang-dark transition-colors">
+                Teh C Siew Dai
+              </button>
+              <button type="button" onclick="applyPreset('cham','condensed','siewdai','iced','standard')" class="text-xs px-3 py-1.5 rounded-full bg-nanyang-parchment hover:bg-nanyang-brass/20 border border-nanyang-brass/40 text-nanyang-dark transition-colors">
+                Cham Siew Dai Peng
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Realistic Preview & Tasting Notes Card (5 cols) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="nanyang-frame rounded-2xl bg-nanyang-cream overflow-hidden">
+            <!-- Realistic Beverage Visual Stage -->
+            <div class="relative h-72 sm:h-80 w-full overflow-hidden bg-nanyang-roast">
+              <!-- High-resolution realistic beverage photography -->
+              <img
+                id="drink-photo"
+                src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=85"
+                alt="Customized Nanyang Kopi or Teh Preview"
+                class="w-full h-full object-cover object-center transition-all duration-500 transform scale-100"
+              />
+              <!-- Subtle tonal glaze to match exact drink color & lighting -->
+              <div id="drink-tone-overlay" class="absolute inset-0 transition-all duration-500 pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-nanyang-dark/90 via-nanyang-dark/25 to-transparent pointer-events-none"></div>
+
+              <!-- Animated Steam Wisps (Shown only when Hot) -->
+              <div id="steam-container" class="absolute top-10 left-1/2 -translate-x-1/2 flex gap-4 pointer-events-none">
+                <div class="steam-wisp w-1.5 h-12 rounded-full bg-white/40 blur-sm"></div>
+                <div class="steam-wisp w-2 h-16 rounded-full bg-white/35 blur-sm"></div>
+                <div class="steam-wisp w-1.5 h-12 rounded-full bg-white/40 blur-sm"></div>
+              </div>
+
+              <!-- Top Badges -->
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                <span id="drink-temp-badge" class="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-nanyang-cream/95 text-nanyang-dark shadow">
+                  🔥 Served Hot • Ceramic Cup
+                </span>
+                <span id="drink-price" class="px-3 py-1 rounded-full text-xs font-bold bg-nanyang-jade text-nanyang-cream shadow">
+                  SGD $2.40
+                </span>
+              </div>
+
+              <!-- Lingo Title Overlay -->
+              <div class="absolute bottom-4 left-5 right-5">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="cinnabar-chop bg-nanyang-cream/95 px-2 py-0.5 rounded text-[11px] font-chinese font-bold">
+                    <span id="drink-chinese-title">传统南洋咖啡</span>
+                  </span>
+                  <span id="drink-intensity-tag" class="text-[11px] uppercase tracking-wider text-nanyang-gold font-semibold">
+                    • Medium-Full Body
+                  </span>
+                </div>
+                <h3 id="drink-lingo-name" class="font-serif text-2xl sm:text-3xl font-bold text-nanyang-cream tracking-tight drop-shadow">
+                  Kopi
+                </h3>
+              </div>
+            </div>
+
+            <!-- Dynamic Description & Etymology Breakdown -->
+            <div class="p-5 sm:p-6 space-y-4">
+              <!-- Lingo Breakdown Pills -->
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-nanyang-sepia font-semibold mb-2">
+                  Kopitiam Lingo Breakdown:
+                </p>
+                <div id="lingo-breakdown" class="flex flex-wrap gap-1.5">
+                  <!-- Populated dynamically by JS -->
+                </div>
+              </div>
+
+              <!-- Sensory & Tasting Description -->
+              <div class="p-4 rounded-xl bg-nanyang-parchment/75 border border-nanyang-brass/30 space-y-2">
+                <h4 class="font-serif font-bold text-sm text-nanyang-jade uppercase tracking-wider">
+                  Tasting Notes & Craft
+                </h4>
+                <p id="drink-description" class="text-sm text-nanyang-roast leading-relaxed">
+                  Our flagship Nanyang brew. Wok-roasted Robusta beans caramelized with butter and cane sugar, pulled smooth and combined with rich sweetened condensed milk for a velvety, full-bodied finish with lingering dark chocolate notes.
+                </p>
+                <div class="pt-2 border-t border-nanyang-brass/20 flex items-start gap-2 text-xs text-nanyang-sepia">
+                  <span class="font-bold text-nanyang-dark shrink-0">Best Paired With:</span>
+                  <span id="drink-pairing">Traditional Charcoal Kaya Butter Toast & Soft-Boiled Kampong Eggs.</span>
+                </div>
+              </div>
+
+              <!-- Action Button -->
+              <button type="button" onclick="addCurrentDrinkToTray()" class="w-full py-3.5 px-5 rounded-xl bg-nanyang-cinnabar hover:bg-[#8E2322] text-nanyang-cream font-medium shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span>Add This Cup to Pangkang Tray</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage & Craft Story Section -->
+  <section id="story" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-5 order-2 md:order-1">
+          <div class="nanyang-frame rounded-2xl bg-nanyang-parchment p-4">
+            <img
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
+              alt="Traditional Nanyang Coffee Roasting and Brewing"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x650/2A1810/F6EFE2?text=Nanyang+Roastery';"
+              class="w-full h-80 sm:h-96 object-cover rounded-xl sepia-[.18]"
+            />
+          </div>
+        </div>
+        <div class="md:col-span-7 order-1 md:order-2 space-y-5">
+          <span class="text-xs uppercase tracking-[0.25em] text-nanyang-cinnabar font-bold">
+            南洋工艺 • The Art of the Sock & Wok
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-nanyang-dark leading-tight">
+            Why Nanyang Kopi Tastes Like Home
+          </h2>
+          <p class="text-nanyang-roast/90 leading-relaxed">
+            Unlike Western espresso, Nanyang kopi was born in the bustling port kopitiams of Singapore and Malaya. High-caffeine Robusta beans are wok-roasted at high heat with sugar and golden butter until every bean glistens with a smoky, caramelized glaze.
+          </p>
+          <p class="text-nanyang-roast/90 leading-relaxed">
+            At <strong class="text-nanyang-dark">Pangkang Kopi</strong>, we steep coarse grounds in boiling water inside long-spouted tin pots and pull the brew repeatedly through a seasoned cotton flannel sock—aerating the liquor so every sip carries a thick crema and nostalgic aroma.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-3">
+            <div class="p-4 rounded-xl bg-nanyang-parchment/60 border border-nanyang-brass/30">
+              <h3 class="font-serif font-bold text-nanyang-jade text-base mb-1">1. Butter-Sugar Wok Roast</h3>
+              <p class="text-xs text-nanyang-roast/80 leading-relaxed">
+                Locks in deep cocoa bitterness while neutralizing sharp acidity for a smooth, aromatic cup.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-nanyang-parchment/60 border border-nanyang-brass/30">
+              <h3 class="font-serif font-bold text-nanyang-jade text-base mb-1">2. High-Pull Tea Aeration</h3>
+              <p class="text-xs text-nanyang-roast/80 leading-relaxed">
+                Our Ceylon tea dust is pulled between pots to cool it slightly and build a silky, frothy crown.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kopitiam Lingo Quick Reference -->
+  <section id="lingo" class="py-16 px-4 sm:px-6 bg-nanyang-dark text-nanyang-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-nanyang-gold text-xs uppercase tracking-[0.25em] font-semibold">Kopitiam Lexicon 咖啡店行话</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Order Like a True Local</h2>
+        </div>
+        <p class="text-sm text-nanyang-cream/75 max-w-md">
+          A blend of Malay, Hokkien, and Cantonese dialects forged over decades of morning chatter.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">Kopi / Teh</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">Coffee or Tea with Condensed Milk</div>
+        </div>
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">“O” (乌)</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">Hokkien for “Black” — No milk added</div>
+        </div>
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">“C” (稀)</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">Evaporated milk + sugar (Hainanese)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">Kosong</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">Malay for “Zero” — Unsweetened</div>
+        </div>
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">Siew Dai</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">Cantonese for “Less Sweet”</div>
+        </div>
+        <div class="p-4 rounded-xl bg-nanyang-roast/80 border border-nanyang-brass/30">
+          <div class="font-serif text-xl font-bold text-nanyang-gold">Gao / Peng</div>
+          <div class="text-xs text-nanyang-cream/70 mt-1">“Thick/Strong” & “Iced”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Shophouse Location -->
+  <footer id="visit" class="bg-nanyang-parchment border-t border-nanyang-brass/40 pt-14 pb-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-nanyang-brass/25">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="cinnabar-chop w-9 h-9 rounded flex flex-col items-center justify-center leading-none font-chinese font-bold text-[11px]">
+            <span>放工</span>
+            <span>咖啡</span>
+          </div>
+          <span class="font-serif font-bold text-xl text-nanyang-dark">PANGKANG KOPI</span>
+        </div>
+        <p class="text-xs text-nanyang-roast/80 leading-relaxed">
+          Celebrating Singapore’s timeless kopitiam culture. Come for the morning toast, stay for the after-work unwind.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif font-bold text-nanyang-dark mb-2.5">Flagship Shophouse</h4>
+        <p class="text-xs text-nanyang-roast/85 leading-relaxed">
+          188 Joo Chiat Road, #01-01<br/>
+          Singapore 427459<br/>
+          (5 mins from Marine Parade MRT)
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif font-bold text-nanyang-dark mb-2.5">Brewing Hours</h4>
+        <p class="text-xs text-nanyang-roast/85 leading-relaxed">
+          Mon – Fri: 7:00 AM – 8:30 PM<br/>
+          Sat – Sun: 7:30 AM – 9:30 PM<br/>
+          <span class="text-nanyang-cinnabar font-medium">Pangkang Happy Hour: 5 PM – 7 PM</span>
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif font-bold text-nanyang-dark mb-2.5">House Specialties</h4>
+        <ul class="text-xs text-nanyang-roast/85 space-y-1">
+          <li>• Charcoal Pandan Kaya Toast</li>
+          <li>• Kopi Gu You (Butter Coffee)</li>
+          <li>• Soft-Boiled Kampong Eggs</li>
+          <li>• Traditional Nanyang Mee Siam</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-nanyang-sepia gap-3">
+      <p>© 2026 Pangkang Kopi 放工咖啡 Pte. Ltd. Crafted with Nanyang Heritage.</p>
+      <p class="font-chinese">慢下来，喝杯南洋咖啡。</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Positioned cleanly above bottom-right Tidio widget) -->
+  <div id="toast-notification" class="fixed bottom-24 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-nanyang-jade text-nanyang-cream px-5 py-3.5 rounded-xl shadow-2xl border border-nanyang-gold/50 flex items-center gap-3">
+      <span class="cinnabar-chop bg-nanyang-cream px-1.5 py-0.5 rounded text-xs font-chinese font-bold">下单</span>
+      <div>
+        <p id="toast-title" class="font-serif font-bold text-sm">Added to Tray!</p>
+        <p id="toast-subtitle" class="text-xs text-nanyang-cream/85">Kopi Peng added to your order.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tray Modal -->
+  <div id="tray-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-nanyang-dark/60 backdrop-blur-sm p-4">
+    <div class="nanyang-frame bg-nanyang-cream rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-nanyang-brass/30 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="cinnabar-chop px-1.5 py-0.5 rounded text-xs font-chinese font-bold">茶单</span>
+          <h3 class="font-serif font-bold text-xl text-nanyang-dark">Your Pangkang Tray</h3>
+        </div>
+        <button onclick="closeTrayModal()" class="p-1.5 rounded-lg hover:bg-nanyang-parchment text-nanyang-roast">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="tray-items-list" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+        <p class="text-sm text-nanyang-sepia text-center py-6">Your tray is currently empty. Customize a cup to add it here!</p>
+      </div>
+
+      <div class="border-t border-nanyang-brass/30 pt-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs text-nanyang-sepia block">Total (Nett)</span>
+          <span id="tray-total" class="font-serif font-bold text-xl text-nanyang-dark">SGD $0.00</span>
+        </div>
+        <button type="button" onclick="placeTrayOrder()" class="px-5 py-2.5 rounded-xl bg-nanyang-jade hover:bg-nanyang-jadeDark text-nanyang-cream text-sm font-medium shadow">
+          Send to Kopitiam Counter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Customizer Logic -->
+  <script>
+    // State object for the customizer
+    const drinkState = {
+      base: 'kopi',         // 'kopi' | 'teh' | 'cham'
+      milk: 'condensed',    // 'condensed' | 'evaporated' | 'none'
+      sweetness: 'standard',// 'kosong' | 'siewdai' | 'standard' | 'gahdai'
+      temp: 'hot',          // 'hot' | 'iced'
+      strength: 'standard'  // 'po' | 'standard' | 'gao'
+    };
+
+    const trayItems = [];
+
+    // Curated high-resolution realistic images tailored to base, milk, and hot/iced states
+    const beverageVisuals = {
+      kopi: {
+        milk: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(61,35,23,0.08) 0%, rgba(42,24,16,0.25) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(61,35,23,0.05) 0%, rgba(42,24,16,0.2) 100%)'
+          }
+        },
+        black: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(20,10,5,0.18) 0%, rgba(20,10,5,0.35) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(25,12,6,0.22) 0%, rgba(25,12,6,0.4) 100%)'
+          }
+        }
+      },
+      teh: {
+        milk: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(184,115,51,0.14) 0%, rgba(92,51,23,0.25) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(184,115,51,0.12) 0%, rgba(92,51,23,0.22) 100%)'
+          }
+        },
+        black: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(139,58,28,0.15) 0%, rgba(61,25,12,0.25) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(139,58,28,0.12) 0%, rgba(61,25,12,0.25) 100%)'
+          }
+        }
+      },
+      cham: {
+        milk: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(120,72,38,0.12) 0%, rgba(42,24,16,0.25) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(120,72,38,0.1) 0%, rgba(42,24,16,0.22) 100%)'
+          }
+        },
+        black: {
+          hot: {
+            img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(90,38,18,0.18) 0%, rgba(42,24,16,0.3) 100%)'
+          },
+          iced: {
+            img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85',
+            overlay: 'linear-gradient(180deg, rgba(90,38,18,0.18) 0%, rgba(42,24,16,0.3) 100%)'
+          }
+        }
+      }
+    };
+
+    // Attach click handlers to all option buttons
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+
+        // Logical kopitiam rule helper:
+        // Condensed milk inherently carries sweetness, so selecting Condensed Milk switches Kosong -> Siew Dai automatically
+        if (group === 'milk' && value === 'condensed' && drinkState.sweetness === 'kosong') {
+          drinkState.sweetness = 'siewdai';
+        }
+        // Conversely, if user selects Kosong while on Condensed Milk, switch milk to Evaporated ("C") so Kosong is authentic
+        if (group === 'sweetness' && value === 'kosong' && drinkState.milk === 'condensed') {
+          drinkState.milk = 'evaporated';
+        }
+
+        drinkState[group] = value;
+        syncButtonStates();
+        updateDrinkPreview();
+      });
+    });
+
+    function applyPreset(base, milk, sweetness, temp, strength) {
+      drinkState.base = base;
+      drinkState.milk = milk;
+      drinkState.sweetness = sweetness;
+      drinkState.temp = temp;
+      drinkState.strength = strength;
+      syncButtonStates();
+      updateDrinkPreview();
+    }
+
+    function syncButtonStates() {
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+        if (drinkState[group] === value) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function computeLingoDetails() {
+      const parts = [];
+      const breakdown = [];
+      const chineseParts = [];
+
+      // 1. Base
+      if (drinkState.base === 'kopi') {
+        parts.push('Kopi');
+        chineseParts.push('咖啡');
+        breakdown.push({ term: 'Kopi', meaning: 'Wok-roasted Nanyang coffee' });
+      } else if (drinkState.base === 'teh') {
+        parts.push('Teh');
+        chineseParts.push('奶茶');
+        breakdown.push({ term: 'Teh', meaning: 'Hand-pulled Ceylon tea' });
+      } else {
+        parts.push('Cham');
+        chineseParts.push('鸳鸯');
+        breakdown.push({ term: 'Cham', meaning: '50/50 Coffee & Tea blend' });
+      }
+
+      // 2. Milk modifier ("O" or "C")
+      if (drinkState.milk === 'none') {
+        parts.push('O');
+        chineseParts.push('乌');
+        breakdown.push({ term: 'O (乌)', meaning: 'No milk (Black / Clear)' });
+      } else if (drinkState.milk === 'evaporated') {
+        parts.push('C');
+        chineseParts.push('稀');
+        breakdown.push({ term: 'C (稀)', meaning: 'Evaporated milk' });
+      } else {
+        breakdown.push({ term: 'Condensed', meaning: 'Sweetened condensed milk base' });
+      }
+
+      // 3. Sweetness
+      if (drinkState.sweetness === 'kosong') {
+        parts.push('Kosong');
+        chineseParts.push('无糖');
+        breakdown.push({ term: 'Kosong', meaning: 'Zero sugar added' });
+      } else if (drinkState.sweetness === 'siewdai') {
+        parts.push('Siew Dai');
+        chineseParts.push('少甜');
+        breakdown.push({ term: 'Siew Dai', meaning: 'Less sweet' });
+      } else if (drinkState.sweetness === 'gahdai') {
+        parts.push('Gah Dai');
+        chineseParts.push('加甜');
+        breakdown.push({ term: 'Gah Dai', meaning: 'Extra sweet' });
+      }
+
+      // 4. Strength
+      if (drinkState.strength === 'gao') {
+        parts.push('Gao');
+        chineseParts.push('厚');
+        breakdown.push({ term: 'Gao (厚)', meaning: 'Extra concentrated brew' });
+      } else if (drinkState.strength === 'po') {
+        parts.push('Po');
+        chineseParts.push('薄');
+        breakdown.push({ term: 'Po (薄)', meaning: 'Lighter, gentler extraction' });
+      }
+
+      // 5. Temperature
+      if (drinkState.temp === 'iced') {
+        parts.push('Peng');
+        chineseParts.unshift('冰');
+        breakdown.push({ term: 'Peng (冰)', meaning: 'Chilled over crystal ice' });
+      } else {
+        chineseParts.unshift('热');
+      }
+
+      return {
+        fullName: parts.join(' '),
+        chineseName: chineseParts.join(''),
+        breakdown
+      };
+    }
+
+    function generateDescriptionAndPairing() {
+      const { base, milk, sweetness, temp, strength } = drinkState;
+
+      // Base aroma
+      let baseText = '';
+      if (base === 'kopi') {
+        baseText = 'Wok-roasted Nanyang Robusta beans caramelized with butter and sugar, delivering smoky dark-cocoa depth and zero sourness.';
+      } else if (base === 'teh') {
+        baseText = 'Fine Ceylon and Assam tea leaves steeped in boiling water and pulled through muslin cloth for a brisk, malty fragrance.';
+      } else {
+        baseText = 'The beloved Nanyang marriage of aromatic butter-roasted Kopi and brisk pulled Teh, uniting bold roast with floral tea tannins.';
+      }
+
+      // Milk & sweetness texture
+      let textureText = '';
+      if (milk === 'condensed') {
+        textureText = sweetness === 'siewdai'
+          ? ' Swirled with a measured spoon of sweetened condensed milk for a creamy yet restrained finish.'
+          : sweetness === 'gahdai'
+          ? ' Generously enriched with velvety condensed milk for an indulgent, dessert-like richness.'
+          : ' Harmonized with classic sweetened condensed milk for that unmistakable nostalgic kopitiam creaminess.';
+      } else if (milk === 'evaporated') {
+        textureText = sweetness === 'kosong'
+          ? ' Finished purely with unsweetened evaporated milk—silky, clean, and nutty without a single grain of sugar.'
+          : ' Elevated with silky evaporated milk and subtle cane sugar for a lighter, ultra-smooth dairy mouthfeel.';
+      } else {
+        textureText = sweetness === 'kosong'
+          ? ' Served completely pure—no milk, no sugar—letting the unadulterated character of the brew shine.'
+          : sweetness === 'siewdai'
+          ? ' Lightly kissed with raw cane sugar to round off the roasted edges while staying crisp and dairy-free.'
+          : ' Balanced with golden cane sugar to accentuate its deep caramelized aromatics.';
+      }
+
+      // Strength & temp finish
+      let finishText = '';
+      if (strength === 'gao') {
+        finishText += ' Pulled double-thick (Gao) for maximum body and lingering intensity.';
+      } else if (strength === 'po') {
+        finishText += ' Drawn lighter (Po) for an easy-drinking, refreshing afternoon sip.';
+      }
+
+      finishText += temp === 'iced'
+        ? ' Poured over clear ice cubes in a tall vintage glass for instant tropical relief.'
+        : ' Served piping hot in a thick-walled floral porcelain cup to preserve warmth till the final drop.';
+
+      // Pairing recommendation
+      let pairing = 'Charcoal-toasted Pandan Kaya Butter Bread & Soft-Boiled Kampong Eggs.';
+      if (milk === 'none' && sweetness === 'kosong') {
+        pairing = 'Traditional Peanut Butter & Condensed Milk Thick Toast, or Crispy Curry Puff.';
+      } else if (base === 'teh') {
+        pairing = 'Traditional Nanyang Fried Bee Hoon or Steamed Kaya & Butter Bun.';
+      } else if (temp === 'iced') {
+        pairing = 'Caramelized Banana Fritters (Goreng Pisang) or Warm Egg Tart.';
+      }
+
+      return {
+        description: baseText + textureText + finishText,
+        pairing
+      };
+    }
+
+    function updateDrinkPreview() {
+      const lingo = computeLingoDetails();
+      const { description, pairing } = generateDescriptionAndPairing();
+
+      // Update titles
+      document.getElementById('drink-lingo-name').textContent = lingo.fullName;
+      document.getElementById('drink-chinese-title').textContent = lingo.chineseName;
+
+      // Update sweetness helper hint
+      const sweetNote = document.getElementById('sweetness-note');
+      if (drinkState.milk === 'condensed') {
+        sweetNote.textContent = 'Condensed milk provides natural richness';
+      } else if (drinkState.sweetness === 'kosong') {
+        sweetNote.textContent = '100% sugar-free & guilt-free';
+      } else {
+        sweetNote.textContent = 'Adjusted to your exact palate';
+      }
+
+      // Update Temperature Badge & Steam Animation
+      const tempBadge = document.getElementById('drink-temp-badge');
+      const steamContainer = document.getElementById('steam-container');
+      if (drinkState.temp === 'hot') {
+        tempBadge.textContent = '🔥 Served Hot • Porcelain Cup';
+        steamContainer.classList.remove('hidden');
+      } else {
+        tempBadge.textContent = '🧊 Served Peng • Tall Iced Glass';
+        steamContainer.classList.add('hidden');
+      }
+
+      // Update Price dynamically (Iced +$0.40, Gao +$0.20)
+      let price = 2.20;
+      if (drinkState.temp === 'iced') price += 0.40;
+      if (drinkState.strength === 'gao') price += 0.20;
+      if (drinkState.milk === 'evaporated') price += 0.10;
+      document.getElementById('drink-price').textContent = `SGD $${price.toFixed(2)}`;
+
+      // Update Intensity Tag
+      const intensityMap = {
+        po: '• Light & Delicate Body',
+        standard: '• Balanced Traditional Body',
+        gao: '• Extra Thick & Bold (Gao)'
+      };
+      document.getElementById('drink-intensity-tag').textContent = intensityMap[drinkState.strength];
+
+      // Update Realistic Photo & Glaze
+      const milkCategory = drinkState.milk === 'none' ? 'black' : 'milk';
+      const visualConfig = beverageVisuals[drinkState.base][milkCategory][drinkState.temp];
+      const photoEl = document.getElementById('drink-photo');
+      const overlayEl = document.getElementById('drink-tone-overlay');
+
+      photoEl.src = visualConfig.img;
+      photoEl.onerror = function() {
+        this.onerror = null;
+        this.src = `https://placehold.co/900x650/3D2317/F6EFE2?text=${encodeURIComponent(lingo.fullName)}`;
+      };
+      overlayEl.style.background = visualConfig.overlay;
+
+      // Subtle visual filter adjustment for Gao vs Po
+      if (drinkState.strength === 'gao') {
+        photoEl.style.filter = 'contrast(1.12) brightness(0.92) sepia(0.15)';
+      } else if (drinkState.strength === 'po') {
+        photoEl.style.filter = 'contrast(0.96) brightness(1.06) sepia(0.1)';
+      } else {
+        photoEl.style.filter = 'contrast(1.03) brightness(1.0) sepia(0.12)';
+      }
+
+      // Update Breakdown Badges
+      const breakdownContainer = document.getElementById('lingo-breakdown');
+      breakdownContainer.innerHTML = lingo.breakdown.map(item => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-nanyang-parchment border border-nanyang-brass/35 text-nanyang-dark">
+          <strong class="font-serif text-nanyang-jade">${item.term}:</strong>
+          <span class="text-nanyang-roast/85">${item.meaning}</span>
+        </span>
+      `).join('');
+
+      // Update Tasting Description & Pairing
+      document.getElementById('drink-description').textContent = description;
+      document.getElementById('drink-pairing').textContent = pairing;
+    }
+
+    // Tray / Order Interaction
+    function addCurrentDrinkToTray() {
+      const lingo = computeLingoDetails();
+      let price = 2.20;
+      if (drinkState.temp === 'iced') price += 0.40;
+      if (drinkState.strength === 'gao') price += 0.20;
+      if (drinkState.milk === 'evaporated') price += 0.10;
+
+      trayItems.push({
+        name: lingo.fullName,
+        chinese: lingo.chineseName,
+        price: price
+      });
+
+      document.getElementById('tray-count').textContent = trayItems.length;
+      renderTrayItems();
+      showToast('Added to Pangkang Tray', `${lingo.fullName} (${lingo.chineseName}) • SGD $${price.toFixed(2)}`);
+    }
+
+    function renderTrayItems() {
+      const listEl = document.getElementById('tray-items-list');
+      const totalEl = document.getElementById('tray-total');
+
+      if (trayItems.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-nanyang-sepia text-center py-6">Your tray is currently empty. Customize a cup to add it here!</p>`;
+        totalEl.textContent = 'SGD $0.00';
+        return;
+      }
+
+      let sum = 0;
+      listEl.innerHTML = trayItems.map((item, index) => {
+        sum += item.price;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-nanyang-parchment/70 border border-nanyang-brass/25">
+            <div>
+              <div class="font-serif font-bold text-sm text-nanyang-dark">${item.name}</div>
+              <div class="text-xs font-chinese text-nanyang-sepia">${item.chinese}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-nanyang-jade">SGD $${item.price.toFixed(2)}</span>
+              <button type="button" onclick="removeTrayItem(${index})" class="text-xs text-nanyang-cinnabar hover:underline">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `SGD $${sum.toFixed(2)}`;
+    }
+
+    function removeTrayItem(idx) {
+      trayItems.splice(idx, 1);
+      document.getElementById('tray-count').textContent = trayItems.length;
+      renderTrayItems();
+    }
+
+    function openTrayModal() {
+      const modal = document.getElementById('tray-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTrayModal() {
+      const modal = document.getElementById('tray-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function placeTrayOrder() {
+      if (trayItems.length === 0) {
+        showToast('Tray is Empty', 'Select your Kopi or Teh first before ordering!');
+        return;
+      }
+      const count = trayItems.length;
+      trayItems.length = 0;
+      document.getElementById('tray-count').textContent = '0';
+      renderTrayItems();
+      closeTrayModal();
+      showToast('Order Sent to Uncle Barista!', `${count} cup(s) being sock-pulled fresh at Joo Chiat.`);
+    }
+
+    let toastTimeout;
+    function showToast(title, subtitle) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-subtitle').textContent = subtitle;
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3400);
+    }
+
+    // Initialize preview on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDrinkPreview();
+    });
+  </script>
+
+  <!-- Tidio Live Chat Widget -->
+  <script src="//code.tidio.co/q1wgnnhzku0v9ceu9sutmc0amziq3d4u.js" async></script>
+</body>
+</html>
